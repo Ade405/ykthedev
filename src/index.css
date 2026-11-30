@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-cream: #FAF9F6;
+    --bg-cream-elevated: #FFFDFC;
+    --bg-sand: #F1EEE7;
+    --ink-primary: #20201F;
+    --ink-secondary: #55524C;
+    --ink-muted: #868279;
+    --border-warm: #E4DFD4;
+    --accent-cobalt: #1E3BB8;
+    --accent-cobalt-deep: #152B8C;
+    --font-serif: 'Cormorant Garamond', Georgia, Cambria, serif;
+    --font-script: 'Great Vibes', cursive;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-cream);
+    color: var(--ink-primary);
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-signature {
+  font-family: var(--font-script);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.font-body {
+  font-family: var(--font-sans);
+}
+
+/* Subtle tactile paper noise overlay matching the editorial reference */
+.paper-grain {
+  background-image: radial-gradient(rgba(23, 23, 25, 0.022) 0.75px, transparent 0);
+  background-size: 30px 30px;
+}
+
+/* Physical studio ID pass styling */
+.id-badge-surface {
+  background: linear-gradient(160deg, #FFFDFC 0%, #F8F6F0 100%);
+  box-shadow:
+    0 18px 42px -18px rgba(23, 23, 25, 0.14),
+    0 5px 14px -7px rgba(23, 23, 25, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+@keyframes gentlePendulum {
+  0%, 100% {
+    transform: rotate(-1.35deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(1.35deg) translateY(-3px);
+  }
+}
+
+.animate-pendulum {
+  transform-origin: 50% -48px;
+  animation: gentlePendulum 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pendulum {
+    animation: none;
+  }
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 3px;
+}

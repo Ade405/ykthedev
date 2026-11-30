@@ -21,7 +21,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [authLoading, setAuthLoading] = useState<boolean>(Boolean(supabase));
 
   const verifyAdminAgainstDatabase = useCallback(async (candidateUser: User | null) => {
-    if (!candidateUser || !candidateUser.email) {
+    setDbAdminVerified(null);
+
+    if (!candidateUser || !candidateUser.id || !candidateUser.email) {
       setDbAdminVerified(false);
       return;
     }
@@ -41,19 +43,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       const { data, error } = await supabase
         .from('admin_users')
-        .select('email')
-        .eq('email', emailNormalized)
+        .select('auth_user_id')
+        .eq('auth_user_id', candidateUser.id)
         .maybeSingle();
 
-      // If migration hasn't been executed yet (PGRST205), still allow verified Supabase Auth JWT for AUTHORIZED_ADMIN_EMAIL
-      if (error && error.code === 'PGRST205') {
-        setDbAdminVerified(true);
+      if (error) {
+        console.error('Failed to verify administrator access with Supabase.', error);
+        setDbAdminVerified(false);
         return;
       }
 
-      setDbAdminVerified(Boolean(data && data.email === emailNormalized));
-    } catch {
-      setDbAdminVerified(emailNormalized === AUTHORIZED_ADMIN_EMAIL);
+      setDbAdminVerified(data?.auth_user_id === candidateUser.id);
+    } catch (error) {
+      console.error('Unexpected error while verifying administrator access.', error);
+      setDbAdminVerified(false);
     }
   }, []);
 

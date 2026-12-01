@@ -103,9 +103,9 @@ function staticSeoPlugin(): Plugin {
           .replace(/<meta name="twitter:image"[^>]*>/, `<meta name="twitter:image" content="${image}" />`)
           .replace(/<script type="application\/ld\+json">\s*<\/script>|<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>`);
 
-        const routeHeading = escapeHtml(route.type === 'website' ? 'Adebowale Adeyinka' : route.title.replace(/ — Case Study \| Adebowale Adeyinka$/, ''));
-        const noscriptContent = `<noscript><main><h1>${routeHeading}</h1><p>${description}</p></main></noscript>`;
-        html = html.replace('<body', `${noscriptContent}<body`);
+        const routeHeading = escapeHtml(route.type === 'website' ? 'Adebowale Adeyinka — Full-Stack Developer' : route.title.replace(/ — Case Study \| Adebowale Adeyinka$/, ''));
+        const noscriptContent = `<noscript><main id="seo-content"><h1>${routeHeading}</h1><p>${description}</p><p><a href="/">Portfolio</a> · <a href="/projects/dukas">Dukas case study</a> · <a href="/projects/purpose-space-digital-agency">Purpose Space case study</a> · <a href="/projects/rectem-student-information-management-system">RECTEM case study</a></p></main></noscript>`;
+        html = html.replace(/(<body[^>]*>)/, `$1${noscriptContent}`);
 
         const outputPath = route.path === '/'
           ? join(process.cwd(), 'dist', 'index.html')

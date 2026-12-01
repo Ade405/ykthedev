@@ -41,6 +41,14 @@ export const ProjectCaseStudyPage: React.FC = () => {
           description: project.short_description,
           author: { '@type': 'Person', name: profile.fullName },
           url: `https://ykthedev.tech/projects/${project.slug}`,
+          breadcrumb: {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://ykthedev.tech/' },
+              { '@type': 'ListItem', position: 2, name: 'Selected Work', item: 'https://ykthedev.tech/#projects' },
+              { '@type': 'ListItem', position: 3, name: project.title, item: `https://ykthedev.tech/projects/${project.slug}` },
+            ],
+          },
           image: project.cover_image_url
             ? project.cover_image_url.startsWith('http')
               ? project.cover_image_url

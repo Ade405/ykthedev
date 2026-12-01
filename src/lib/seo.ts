@@ -67,6 +67,7 @@ export function applySeo(options: SeoOptions): () => void {
 
   return () => {
     ensureMeta('meta', 'name', 'robots').content = 'index, follow';
+    structuredElement!.textContent = '';
   };
 }
 

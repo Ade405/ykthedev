@@ -29,7 +29,7 @@ The `main` branch is protected: the **Lint and build** status check is required,
 
 ## Supabase Release Order
 
-For a new Supabase project, apply `001_initial_schema.sql`, `002_seed_data.sql`, `003_admin_user_uid.sql`, and `004_education_certificates.sql` in numeric order. Provision the owner in Supabase Auth before applying migration 003; it requires a matching Auth user. Migration 004 adds certificate PDF links and seeds the Strategic Planning in the AI Age record. Do not merge/deploy code that requires migrations 003 or 004 until the production Supabase migrations have been applied.
+For a new Supabase project, apply `001_initial_schema.sql`, `002_seed_data.sql`, `003_admin_user_uid.sql`, `004_education_certificates.sql`, and `005_admin_login_rate_limit.sql` in numeric order. Provision the owner in Supabase Auth before applying migration 003; it requires a matching Auth user. Migration 004 adds certificate PDF links and seeds the Strategic Planning in the AI Age record. Do not merge/deploy code that requires migrations 003 or 004 until the production Supabase migrations have been applied.
 
 Keep Edge Function secrets such as `RESEND_API_KEY` in Supabase Function secrets. Do not put them in GitHub variables, Vercel frontend variables, or committed env files.
 

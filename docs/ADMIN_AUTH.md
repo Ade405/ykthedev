@@ -13,7 +13,7 @@ This portfolio's admin area is available at `/admin`; sign-in is at `/admin/logi
 
 1. In Supabase Dashboard, open **Authentication → Users** and invite or create the owner account matching `VITE_ADMIN_EMAIL`.
 2. Confirm the account exists before applying migration 003. That migration intentionally stops if an allowlisted email has no matching Auth user.
-3. Apply migrations in order: `001_initial_schema.sql`, `002_seed_data.sql`, `003_admin_user_uid.sql`, then `004_education_certificates.sql`.
+3. Apply migrations in order: `001_initial_schema.sql`, `002_seed_data.sql`, `003_admin_user_uid.sql`, `004_education_certificates.sql`, then `005_admin_login_rate_limit.sql`.
 4. Set the same `VITE_ADMIN_EMAIL`, Supabase project URL, and publishable/anon key in local `.env` and Vercel's environment settings. Never use a service-role key in the browser.
 
 ## Configure Google OAuth in Google Cloud
@@ -37,7 +37,11 @@ In **Authentication → URL Configuration**:
 - Allow `http://127.0.0.1:5173/admin` and `http://127.0.0.1:5174/admin` for local work.
 - Add the exact custom-domain `/admin` redirect if applicable.
 
-Use the Gmail account whose email exactly matches `VITE_ADMIN_EMAIL`, then visit `/admin/login`. The callback target is built from the current origin and `/admin`.
+Use the Gmail account whose email exactly matches `VITE_ADMIN_EMAIL`, then visit `/admin/login`. The callback target is built from the current origin and `/admin`. Email/password and Google sign-in are limited to five recorded attempts per rolling hour. A verified successful sign-in clears the server and local attempt windows.
+
+## Certificates
+
+Open the protected admin dashboard and select **Certificates**. Use **Add Certificate** to create an education record, then upload a PDF of up to 5 MB. The uploaded file is stored in the public `portfolio-assets` bucket under `certificates/`, linked to the education record, and shown through the public Education section.
 
 ## Troubleshooting
 

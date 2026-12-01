@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { ArrowUpRight, Download, Mail, MessageCircle, Wifi } from 'lucide-react';
 import { GitHubIcon } from './BrandIcons';
@@ -22,30 +22,32 @@ export const HangingIdBadge: React.FC<HangingIdBadgeProps> = ({
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const [flipped, setFlipped] = useState(false);
+  const [renderBack, setRenderBack] = useState(false);
 
-  const pointerX = useMotionValue(0);
+  const flipCard = (nextFlipped: boolean) => {
+    setFlipped(nextFlipped);
+    if (prefersReducedMotion) {
+      setRenderBack(nextFlipped);
+      return;
+    }
+
+    window.setTimeout(() => setRenderBack(nextFlipped), 210);
+  };
+
   const pointerY = useMotionValue(0);
 
   const rotateX = useSpring(useTransform(pointerY, [-0.5, 0.5], [7, -7]), {
     stiffness: 180,
     damping: 22,
   });
-  const rotateY = useSpring(useTransform(pointerX, [-0.5, 0.5], [-9, 9]), {
-    stiffness: 180,
-    damping: 22,
-  });
-
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!interactiveTilt || prefersReducedMotion) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    pointerX.set(x);
     pointerY.set(y);
   };
 
   const handleMouseLeave = () => {
-    pointerX.set(0);
     pointerY.set(0);
   };
 
@@ -53,7 +55,7 @@ export const HangingIdBadge: React.FC<HangingIdBadgeProps> = ({
     "Hello Adebowale, I visited your portfolio and would like to discuss a project."
   )}`;
 
-  const showContactFace = variant === 'contact' || flipped;
+  const showContactFace = variant === 'contact' || renderBack;
 
   return (
     <div className={`relative flex flex-col items-center ${className}`}>
@@ -70,10 +72,12 @@ export const HangingIdBadge: React.FC<HangingIdBadgeProps> = ({
         <motion.div
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
+          animate={prefersReducedMotion ? undefined : { rotateY: flipped ? 180 : 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.72, ease: [0.22, 1, 0.36, 1] }}
           style={
             interactiveTilt && !prefersReducedMotion
-              ? { rotateX, rotateY, transformPerspective: 1100 }
-              : undefined
+              ? { rotateX, transformPerspective: 1100, transformStyle: 'preserve-3d' }
+              : { transformPerspective: 1100, transformStyle: 'preserve-3d' }
           }
           className="id-badge-surface relative w-[250px] sm:w-[270px] min-h-[456px] rounded-[18px] border border-[#E4DFD3] p-4 sm:p-5 transition-shadow duration-300 hover:shadow-2xl"
         >
@@ -83,17 +87,9 @@ export const HangingIdBadge: React.FC<HangingIdBadgeProps> = ({
             className="mx-auto mb-4 h-2 w-12 rounded-full bg-[#E6E0D4] shadow-inner border border-[#D6CFC0]/70"
           />
 
-          <AnimatePresence initial={false} mode="wait">
-            {!showContactFace ? (
-              /* FRONT FACE: PORTRAIT STUDIO ID PASS */
-              <motion.div
-                key="portrait-face"
-                initial={prefersReducedMotion ? false : { opacity: 0, rotateY: -90, scale: 0.96 }}
-                animate={{ opacity: 1, rotateY: 0, scale: 1 }}
-                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: 90, scale: 0.96 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-                style={{ transformPerspective: 1100 }}
-              >
+          {!showContactFace ? (
+            /* FRONT FACE: PORTRAIT STUDIO ID PASS */
+            <div className="[backface-visibility:hidden]">
               <div className="flex items-center justify-between text-[11px] tracking-[0.22em] uppercase text-[#171719] font-medium mb-3.5">
                 <span>{profile.firstName}</span>
                 <span className="inline-flex items-center gap-1.5 text-[#6E6A61]">
@@ -150,23 +146,16 @@ export const HangingIdBadge: React.FC<HangingIdBadgeProps> = ({
                 </span>
                 <button
                   type="button"
-                  onClick={() => setFlipped(true)}
+                  onClick={() => flipCard(true)}
                   className="uppercase tracking-[0.14em] text-[#1E3BB8] hover:underline cursor-pointer"
                 >
                   Flip ↻
                 </button>
               </div>
-              </motion.div>
-            ) : (
-              /* BACK / CONTACT FACE: MATCHES CLOSING FRAME OF REFERENCE VIDEO */
-              <motion.div
-                key="contact-face"
-                initial={prefersReducedMotion ? false : { opacity: 0, rotateY: 90, scale: 0.96 }}
-                animate={{ opacity: 1, rotateY: 0, scale: 1 }}
-                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: -90, scale: 0.96 }}
-                transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-                style={{ transformPerspective: 1100 }}
-              >
+            </div>
+          ) : (
+            /* BACK / CONTACT FACE: MATCHES CLOSING FRAME OF REFERENCE VIDEO */
+            <div className="[transform:rotateY(180deg)] [backface-visibility:hidden]">
               <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#7A766D] mb-3">
                 <span>Contact Pass</span>
                 <span>{profile.badgeCode}</span>
@@ -266,16 +255,15 @@ export const HangingIdBadge: React.FC<HangingIdBadgeProps> = ({
                 {variant === 'portrait' && (
                   <button
                     type="button"
-                    onClick={() => setFlipped(false)}
+                    onClick={() => flipCard(false)}
                     className="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#1E3BB8] hover:underline cursor-pointer"
                   >
                     Photo ↺
                   </button>
                 )}
               </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+            </div>
+          )}
         </motion.div>
       </div>
     </div>

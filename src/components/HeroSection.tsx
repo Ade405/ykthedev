@@ -92,7 +92,7 @@ export const HeroSection: React.FC = () => {
             transition={{ duration: 0.9, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex justify-center lg:justify-end"
           >
-            <HangingIdBadge profile={profile} variant="portrait" showLanyard interactiveTilt={false} />
+            <HangingIdBadge profile={profile} variant="portrait" showLanyard interactiveTilt />
           </motion.div>
         </div>
       </div>

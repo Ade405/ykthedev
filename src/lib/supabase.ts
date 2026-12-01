@@ -4,7 +4,7 @@ const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.t
 const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim() || '';
 
 export const AUTHORIZED_ADMIN_EMAIL = (
-  (import.meta.env.VITE_ADMIN_EMAIL as string | undefined) || 'adeyinkaadebowale19@gmail.com'
+  (import.meta.env.VITE_ADMIN_EMAIL as string | undefined) || 'adebowale@portfolio.com'
 )
   .trim()
   .toLowerCase();

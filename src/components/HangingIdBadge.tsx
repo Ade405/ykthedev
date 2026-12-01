@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { ArrowUpRight, Download, Mail, MessageCircle, Wifi } from 'lucide-react';
 import { GitHubIcon } from './BrandIcons';
@@ -75,7 +75,7 @@ export const HangingIdBadge: React.FC<HangingIdBadgeProps> = ({
               ? { rotateX, rotateY, transformPerspective: 1100 }
               : undefined
           }
-          className="id-badge-surface relative w-[250px] sm:w-[270px] rounded-[18px] border border-[#E4DFD3] p-4 sm:p-5 transition-shadow duration-300 hover:shadow-2xl"
+          className="id-badge-surface relative w-[250px] sm:w-[270px] min-h-[456px] rounded-[18px] border border-[#E4DFD3] p-4 sm:p-5 transition-shadow duration-300 hover:shadow-2xl"
         >
           {/* Die-cut badge slot punch */}
           <div
@@ -83,9 +83,17 @@ export const HangingIdBadge: React.FC<HangingIdBadgeProps> = ({
             className="mx-auto mb-4 h-2 w-12 rounded-full bg-[#E6E0D4] shadow-inner border border-[#D6CFC0]/70"
           />
 
-          {!showContactFace ? (
-            /* FRONT FACE: PORTRAIT STUDIO ID PASS */
-            <div>
+          <AnimatePresence initial={false} mode="wait">
+            {!showContactFace ? (
+              /* FRONT FACE: PORTRAIT STUDIO ID PASS */
+              <motion.div
+                key="portrait-face"
+                initial={prefersReducedMotion ? false : { opacity: 0, rotateY: -90, scale: 0.96 }}
+                animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: 90, scale: 0.96 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1100 }}
+              >
               <div className="flex items-center justify-between text-[11px] tracking-[0.22em] uppercase text-[#171719] font-medium mb-3.5">
                 <span>{profile.firstName}</span>
                 <span className="inline-flex items-center gap-1.5 text-[#6E6A61]">
@@ -148,10 +156,17 @@ export const HangingIdBadge: React.FC<HangingIdBadgeProps> = ({
                   Flip ↻
                 </button>
               </div>
-            </div>
-          ) : (
-            /* BACK / CONTACT FACE: MATCHES CLOSING FRAME OF REFERENCE VIDEO */
-            <div>
+              </motion.div>
+            ) : (
+              /* BACK / CONTACT FACE: MATCHES CLOSING FRAME OF REFERENCE VIDEO */
+              <motion.div
+                key="contact-face"
+                initial={prefersReducedMotion ? false : { opacity: 0, rotateY: 90, scale: 0.96 }}
+                animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+                exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, rotateY: -90, scale: 0.96 }}
+                transition={{ duration: prefersReducedMotion ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
+                style={{ transformPerspective: 1100 }}
+              >
               <div className="flex items-center justify-between font-mono-tech text-[10px] uppercase tracking-[0.18em] text-[#7A766D] mb-3">
                 <span>Contact Pass</span>
                 <span>{profile.badgeCode}</span>
@@ -258,8 +273,9 @@ export const HangingIdBadge: React.FC<HangingIdBadgeProps> = ({
                   </button>
                 )}
               </div>
-            </div>
-          )}
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
       </div>
     </div>

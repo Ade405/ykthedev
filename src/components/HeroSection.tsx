@@ -20,7 +20,7 @@ export const HeroSection: React.FC = () => {
     <section
       id="home"
       aria-label="Introduction"
-      className="relative min-h-[82vh] pt-28 sm:pt-32 pb-20 overflow-hidden paper-grain flex items-center"
+      className="relative min-h-[82vh] pt-28 sm:pt-32 pb-20 lg:pb-14 overflow-hidden paper-grain flex items-center"
     >
       <div className="mx-auto max-w-6xl w-full px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">

@@ -33,7 +33,7 @@ export const ServicesSection: React.FC = () => {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="py-24 sm:py-32 border-t border-[#E5DFD3] bg-[#FAF8F3]"
+      className="py-24 sm:py-32 lg:py-20 border-t border-[#E5DFD3] bg-[#FAF8F3]"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <Reveal>
@@ -137,7 +137,7 @@ export const ServicesSection: React.FC = () => {
         {/* PART 2: DISTINCT ADDITIONAL DIGITAL & GROWTH SERVICES */}
         {digitalMarketingServices.length > 0 && (
           <Reveal delay={0.1}>
-            <div className="mt-16 pt-12 border-t border-[#E4DFD3]">
+            <div className="mt-12 lg:mt-10 pt-10 lg:pt-8 border-t border-[#E4DFD3]">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                 <div className="flex items-center gap-2.5">
                   <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#DCE7DD] text-[#223B27]">

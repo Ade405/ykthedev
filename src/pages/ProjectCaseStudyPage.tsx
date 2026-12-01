@@ -44,7 +44,7 @@ export const ProjectCaseStudyPage: React.FC = () => {
               Project could not be located.
             </h1>
             <p className="mt-3 text-sm text-[#55524C]">
-              The project slug may have changed or been removed.
+              The project may have been renamed or removed.
             </p>
             <Link
               to="/"

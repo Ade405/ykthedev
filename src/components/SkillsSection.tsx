@@ -52,7 +52,7 @@ export const SkillsSection: React.FC = () => {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="py-24 sm:py-32 border-t border-[#E5DFD3] bg-[#F7F4EE]"
+      className="py-24 sm:py-32 lg:py-20 border-t border-[#E5DFD3] bg-[#F7F4EE]"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <Reveal>

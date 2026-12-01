@@ -38,12 +38,12 @@ VALUES
     '{
       "heading": "Practical engineering grounded in real-world problem solving.",
       "paragraphs": [
-        "I am a Full-Stack Developer and Computer Science graduate passionate about building practical, scalable and user-focused digital solutions.",
+        "I am a Full-Stack Developer and Computer Science graduate with a passion for building practical, scalable, user-focused digital solutions.",
         "I enjoy transforming ideas into functional software products, from intuitive user interfaces to complete backend systems. My experience spans web application development, business websites, e-commerce platforms, dashboards, database management, API integration and AI-powered applications.",
         "My approach to software development goes beyond writing code. I focus on understanding problems, gathering requirements, designing practical solutions and building systems that deliver real value to users and businesses.",
         "I am interested in collaborating with innovative teams, helping businesses bring their ideas to life and contributing to meaningful software projects locally and internationally. My goal is to build technology that solves real problems and creates lasting value."
       ],
-      "clientTrackRecord": "Built and delivered software solutions for five clients, including four final-year academic software projects and business-focused applications, with hands-on experience across frontend development, backend integration, database management and deployment.",
+      "clientTrackRecord": "Built and delivered software solutions for five clients, including four final-year academic projects and several business-focused applications, with hands-on experience in frontend development, backend integration, database management, and deployment.",
       "positioningHighlights": [
         "End-to-end delivery from requirements gathering to production deployment",
         "Independent full-stack execution across UI, APIs, relational databases & auth",
@@ -148,7 +148,7 @@ VALUES
     'Final-Year Academic Software Engineering Project',
     'Full-stack student information & academic records system',
     'Redeemer''s College of Technology and Management (RECTEM)',
-    'A centralized web-based platform built to manage student registration, 24-unit capped course registration, academic records, Excel examination result uploads, and automatic GPA/CGPA computation.',
+    'A centralized web platform for managing student records, 24-unit course registration limits, academic results, batch Excel uploads, and automatic GPA/CGPA calculations.',
     'Structured academic records, automated GPA/CGPA & role-based administration.',
     'Manual or disconnected spreadsheet handling of student bio-data, course unit limits, and semester examination grading introduces calculation errors and delays result publishing. This platform unifies student self-service registration and result viewing with administrative programme management and batch result processing.',
     'Lead / Sole Final-Year Developer',

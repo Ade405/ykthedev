@@ -1,13 +1,31 @@
-import React from 'react';
-import { ExternalLink, GraduationCap, Network, Terminal } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ExternalLink, Eye, GraduationCap, Network, Terminal, X } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { Reveal } from './Reveal';
 
 export const ExperienceEducationSection: React.FC = () => {
   const { experiences, education } = usePortfolio();
+  const [previewCertificate, setPreviewCertificate] = useState<{ title: string; url: string } | null>(null);
 
   const sortedExp = [...experiences].sort((a, b) => a.sort_order - b.sort_order);
   const sortedEdu = [...education].sort((a, b) => a.sort_order - b.sort_order);
+
+  useEffect(() => {
+    if (!previewCertificate) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPreviewCertificate(null);
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [previewCertificate]);
 
   return (
     <section
@@ -138,15 +156,25 @@ export const ExperienceEducationSection: React.FC = () => {
                       </p>
                     )}
                     {edu.certificate_url && (
-                      <a
-                        href={edu.certificate_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#1E3BB8]/30 px-4 py-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#1E3BB8] transition-colors hover:bg-[#1E3BB8] hover:text-white"
-                      >
-                        <span>View certificate</span>
-                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
+                      <div className="mt-5 flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setPreviewCertificate({ title: edu.qualification, url: edu.certificate_url! })}
+                          className="inline-flex items-center gap-2 rounded-full border border-[#1E3BB8]/30 px-4 py-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#1E3BB8] transition-colors hover:bg-[#1E3BB8] hover:text-white cursor-pointer"
+                        >
+                          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>Preview certificate</span>
+                        </button>
+                        <a
+                          href={edu.certificate_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full px-3 py-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#68645C] transition-colors hover:text-[#1E3BB8]"
+                        >
+                          <span>Open</span>
+                          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                        </a>
+                      </div>
                     )}
                   </div>
                 </Reveal>
@@ -155,6 +183,63 @@ export const ExperienceEducationSection: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {previewCertificate && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Preview: ${previewCertificate.title}`}
+          className="fixed inset-0 z-[140] flex items-center justify-center bg-[#171719]/75 p-4 sm:p-8"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setPreviewCertificate(null);
+          }}
+        >
+          <div className="flex h-[min(82vh,780px)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/20 bg-[#FCFBF8] shadow-2xl">
+            <div className="flex shrink-0 items-center justify-between gap-4 border-b border-[#E4DFD3] px-4 py-3 sm:px-5">
+              <p className="truncate font-editorial text-lg sm:text-xl text-[#171719]">
+                {previewCertificate.title}
+              </p>
+              <div className="flex shrink-0 items-center gap-2">
+                <a
+                  href={previewCertificate.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#E4DFD3] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#55524C] hover:border-[#1E3BB8] hover:text-[#1E3BB8]"
+                >
+                  Open full
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setPreviewCertificate(null)}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E4DFD3] text-[#55524C] hover:border-[#1E3BB8] hover:text-[#1E3BB8] cursor-pointer"
+                  aria-label="Close certificate preview"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div className="min-h-0 flex-1 bg-[#EDE9DF] p-2 sm:p-4">
+              {/\.pdf(?:$|[?#])/i.test(previewCertificate.url) || previewCertificate.url.startsWith('data:application/pdf') ? (
+                <iframe
+                  src={previewCertificate.url}
+                  title={`Certificate preview: ${previewCertificate.title}`}
+                  className="h-full w-full rounded-lg border border-[#D8D1C2] bg-white"
+                />
+              ) : (
+                <div className="flex h-full items-center justify-center overflow-auto">
+                  <img
+                    src={previewCertificate.url}
+                    alt={previewCertificate.title}
+                    className="max-h-full max-w-full object-contain rounded-lg shadow-lg"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

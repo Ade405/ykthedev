@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import {
+  Award,
   BarChart3,
   Briefcase,
   CheckCircle2,
@@ -44,6 +45,7 @@ type AdminTab =
   | 'services'
   | 'experience'
   | 'education'
+  | 'certificates'
   | 'analytics'
   | 'settings';
 
@@ -219,6 +221,7 @@ export const AdminDashboardPage: React.FC = () => {
     { id: 'services', label: 'Services', icon: Wrench },
     { id: 'experience', label: 'Experience', icon: Briefcase },
     { id: 'education', label: 'Education', icon: GraduationCap },
+    { id: 'certificates', label: 'Certificates', icon: Award },
     { id: 'analytics', label: 'Analytics', icon: BarChart3 },
     { id: 'settings', label: 'Settings & CV', icon: Settings },
   ];
@@ -255,6 +258,48 @@ export const AdminDashboardPage: React.FC = () => {
     } else if (error) {
       showMessage(`CV upload error: ${error}`);
     }
+  };
+
+  const handleCertificateUpload = async (eduId: string, file: File) => {
+    if (file.type !== 'application/pdf') {
+      showMessage('Certificates must be PDF files.');
+      return;
+    }
+
+    const educationItem = education.find((item) => item.id === eduId);
+    if (!educationItem) return;
+
+    setUploading(true);
+    const { url, error } = await uploadAssetFile(file, 'certificates');
+    setUploading(false);
+
+    if (!url) {
+      showMessage(error || 'Certificate upload failed.');
+      return;
+    }
+
+    const { persistedToDb, error: saveError } = await upsertEducation({
+      ...educationItem,
+      certificate_url: url,
+    });
+    showMessage(saveError || (persistedToDb ? 'Certificate uploaded and saved.' : 'Certificate uploaded locally.'));
+  };
+
+  const addCertificate = async () => {
+    const nextOrder = education.length + 1;
+    await upsertEducation({
+      id: `edu-local-${Date.now()}`,
+      institution: 'Professional Certification',
+      short_name: 'CERTIFICATION',
+      qualification: 'New Certificate',
+      completion_year: String(new Date().getFullYear()),
+      grade: null,
+      cgpa: null,
+      notes: '',
+      certificate_url: null,
+      sort_order: nextOrder,
+    });
+    showMessage('New certificate entry added. Upload its PDF below.');
   };
 
   return (
@@ -1172,7 +1217,124 @@ export const AdminDashboardPage: React.FC = () => {
           </div>
         )}
 
-        {/* TAB 8: PRIVACY-FIRST ANALYTICS */}
+        {/* TAB 8: CERTIFICATES */}
+        {activeTab === 'certificates' && (
+          <div className="space-y-6">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h1 className="font-editorial text-3xl sm:text-4xl text-[#171719]">
+                  Certificates
+                </h1>
+                <p className="mt-2 max-w-2xl text-sm text-[#68645C]">
+                  Add professional certificates, upload their PDF files, and update the details shown on the Education section.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => void addCertificate()}
+                className="inline-flex items-center gap-2 rounded-full bg-[#1E3BB8] px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white"
+              >
+                <Plus className="h-4 w-4" />
+                Add Certificate
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5">
+              {education
+                .filter((item) => item.certificate_url || item.short_name === 'CERTIFICATION')
+                .sort((a, b) => a.sort_order - b.sort_order)
+                .map((item) => (
+                  <div key={item.id} className="rounded-2xl border border-[#E4DFD3] bg-[#FCFBF8] p-5 sm:p-6">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="block font-mono-tech text-[10px] uppercase mb-1">Issuing Organization</label>
+                        <input
+                          type="text"
+                          value={item.institution}
+                          onChange={(e) => void upsertEducation({ ...item, institution: e.target.value })}
+                          className="w-full rounded-xl border border-[#DDD6C7] bg-[#FAF8F3] px-3 py-2 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-mono-tech text-[10px] uppercase mb-1">Certificate Name</label>
+                        <input
+                          type="text"
+                          value={item.qualification}
+                          onChange={(e) => void upsertEducation({ ...item, qualification: e.target.value })}
+                          className="w-full rounded-xl border border-[#DDD6C7] bg-[#FAF8F3] px-3 py-2 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-mono-tech text-[10px] uppercase mb-1">Completion Year</label>
+                        <input
+                          type="text"
+                          value={item.completion_year}
+                          onChange={(e) => void upsertEducation({ ...item, completion_year: e.target.value })}
+                          className="w-full rounded-xl border border-[#DDD6C7] bg-[#FAF8F3] px-3 py-2 text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-mono-tech text-[10px] uppercase mb-1">Certificate PDF</label>
+                        <label className="flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl border border-dashed border-[#CFC7B6] px-3 py-2 text-xs font-semibold text-[#1E3BB8] hover:border-[#1E3BB8]">
+                          <Upload className="h-4 w-4" />
+                          <span>{uploading ? 'Uploading...' : 'Upload PDF (max 5 MB)'}</span>
+                          <input
+                            type="file"
+                            accept="application/pdf,.pdf"
+                            disabled={uploading}
+                            className="hidden"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file) void handleCertificateUpload(item.id, file);
+                            }}
+                          />
+                        </label>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="block font-mono-tech text-[10px] uppercase mb-1">Notes</label>
+                        <textarea
+                          value={item.notes || ''}
+                          onChange={(e) => void upsertEducation({ ...item, notes: e.target.value })}
+                          rows={3}
+                          className="w-full resize-y rounded-xl border border-[#DDD6C7] bg-[#FAF8F3] px-3 py-2 text-sm"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap items-center gap-3">
+                      {item.certificate_url && (
+                        <a
+                          href={item.certificate_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 text-xs font-semibold text-[#1E3BB8] hover:underline"
+                        >
+                          <FileText className="h-4 w-4" />
+                          Preview Certificate
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => void deleteEducation(item.id)}
+                        className="ml-auto inline-flex items-center gap-2 text-xs font-semibold text-red-700"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                        Remove Certificate
+                      </button>
+                    </div>
+                  </div>
+                ))}
+
+              {education.filter((item) => item.certificate_url || item.short_name === 'CERTIFICATION').length === 0 && (
+                <div className="rounded-2xl border border-dashed border-[#CFC7B6] bg-[#FCFBF8] p-8 text-center text-sm text-[#68645C]">
+                  No certificate entries yet. Use “Add Certificate” to create one.
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 9: PRIVACY-FIRST ANALYTICS */}
         {activeTab === 'analytics' && (
           <div className="space-y-6">
             <div>

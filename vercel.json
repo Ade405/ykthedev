@@ -1,7 +1,19 @@
 {
   "rewrites": [
     {
-      "source": "/((?!assets/|cv/|favicon.svg|robots.txt|sitemap.xml).*)",
+      "source": "/projects/dukas",
+      "destination": "/projects/dukas/index.html"
+    },
+    {
+      "source": "/projects/purpose-space-digital-agency",
+      "destination": "/projects/purpose-space-digital-agency/index.html"
+    },
+    {
+      "source": "/projects/rectem-student-information-management-system",
+      "destination": "/projects/rectem-student-information-management-system/index.html"
+    },
+    {
+      "source": "/((?!assets/|cv/|favicon.svg|robots.txt|sitemap.xml|projects/dukas(?:/|$)|projects/purpose-space-digital-agency(?:/|$)|projects/rectem-student-information-management-system(?:/|$)).*)",
       "destination": "/index.html"
     }
   ],

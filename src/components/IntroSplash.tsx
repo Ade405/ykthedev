@@ -20,7 +20,7 @@ export const IntroSplash: React.FC<IntroSplashProps> = ({ name, subtitle }) => {
 
   useEffect(() => {
     if (!visible) return;
-    const duration = prefersReducedMotion ? 350 : 1650;
+    const duration = prefersReducedMotion ? 0 : 900;
     const timer = window.setTimeout(() => {
       setVisible(false);
       try {
@@ -38,7 +38,7 @@ export const IntroSplash: React.FC<IntroSplashProps> = ({ name, subtitle }) => {
       {visible && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } }}
+          exit={{ opacity: 0, transition: { duration: prefersReducedMotion ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] } }}
           onClick={() => setVisible(false)}
           role="presentation"
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#F7F4EE] px-6 select-none cursor-pointer"

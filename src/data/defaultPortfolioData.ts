@@ -24,8 +24,8 @@ export const DEFAULT_PROFILE: ProfileContent = {
   secondaryCta: 'Explore my work',
   location: 'Nigeria · Available Worldwide',
   availability: 'Available for client projects & remote roles',
-  portraitUrl: 'https://knvhvpeelvzatucinecw.supabase.co/storage/v1/object/public/portfolio-public-media/adebowale-portrait.webp',
-  cvUrl: 'https://knvhvpeelvzatucinecw.supabase.co/storage/v1/object/public/portfolio-public-media/Adebowale_Adeyinka_CV_Placeholder.pdf',
+  portraitUrl: '/assets/adebowale-portrait.webp',
+  cvUrl: '/cv/Adebowale_Adeyinka_CV_Placeholder.pdf',
   cvLabel: 'Download CV (PDF)',
   email: 'adeyinkaadebowale19@gmail.com',
   phone: '+2349024789388',
@@ -121,7 +121,7 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     github_url: 'https://github.com/yk-ade/Dukas',
     status: 'Live & Deployed',
     card_theme: 'cobalt',
-    cover_image_url: 'https://knvhvpeelvzatucinecw.supabase.co/storage/v1/object/public/portfolio-public-media/dukas-showcase.webp',
+    cover_image_url: '/assets/dukas-showcase.webp',
     is_placeholder_visual: false,
     placeholder_note: null,
     featured: true,
@@ -625,7 +625,7 @@ export const WORKING_PROCESS_STAGES: ProcessStage[] = [
   },
 ];
 
-export interface AssetChecklistItem {
+interface AssetChecklistItem {
   id: string;
   item: string;
   category: 'Supplied & Active' | 'Replaceable / Pending Upload';

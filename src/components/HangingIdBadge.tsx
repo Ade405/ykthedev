@@ -99,6 +99,7 @@ export const HangingIdBadge: React.FC<HangingIdBadgeProps> = ({
                   src={profile.portraitUrl}
                   alt={`${profile.fullName} — ${profile.title}`}
                   loading="eager"
+                  fetchPriority="high"
                   decoding="async"
                   className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-[1.03]"
                 />

@@ -25,7 +25,7 @@ function PageLoader() {
   );
 }
 
-export function App() {
+function App() {
   return (
     <AuthProvider>
       <PortfolioProvider>

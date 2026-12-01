@@ -1,22 +1,21 @@
 # Adebowale Adeyinka Portfolio
 
-Personal portfolio built with React, TypeScript, Vite, Tailwind CSS, and Supabase. The public site can run with bundled portfolio content; Supabase enables the admin CMS, authentication, and server-side enquiry delivery.
+Personal portfolio for Adebowale Adeyinka, built with React 19, TypeScript, Vite 8, Tailwind CSS 4, Framer Motion, and Supabase.
 
-## Requirements
+- Production: https://ykthedev.vercel.app
+- Admin sign-in: https://ykthedev.vercel.app/admin/login
+- Admin dashboard: https://ykthedev.vercel.app/admin
+- Repository: https://github.com/Ade405/ykthedev
 
-- Node.js 20.19+ or 22.12+
-- npm
-
-## Local Development
+## Local Setup
 
 ```powershell
-npm install
+npm ci
+Copy-Item .env.example .env
 npm run dev
 ```
 
-The public portfolio runs with bundled content when the Supabase variables are blank. Database-backed content and admin authentication require a configured Supabase project. Local `.env` files are ignored by Git.
-
-For local Supabase access, set these values in `.env`:
+Open `http://127.0.0.1:5173`. Copying `.env.example` creates an optional public frontend configuration. If no Supabase values are set, the portfolio uses bundled content and direct email/WhatsApp enquiry fallbacks.
 
 ```dotenv
 VITE_SUPABASE_URL=
@@ -24,56 +23,33 @@ VITE_SUPABASE_ANON_KEY=
 VITE_ADMIN_EMAIL=
 ```
 
-`VITE_ADMIN_EMAIL` is the only account allowed to enter the admin area. Frontend `VITE_` variables are included in browser code. Never put passwords, a Supabase `service_role` key, a Google OAuth client secret, or an email-provider key in a `VITE_` variable.
-
-## Supabase Setup
-
-1. Create a Supabase project and configure its URL and publishable/anon key locally in `.env` and in the Vercel project's environment settings.
-2. Apply `supabase/migrations/001_initial_schema.sql` and `supabase/migrations/002_seed_data.sql`.
-3. Create or invite the administrator user in Supabase Auth. Its email must match `VITE_ADMIN_EMAIL` and the admin allowlist inserted by migration 001. Confirm the account exists before continuing.
-4. Apply `supabase/migrations/003_admin_user_uid.sql`. It binds the allowlisted admin email to the existing Supabase Auth user ID and intentionally fails if there is no matching Auth user.
-5. Disable public self-registration after provisioning the administrator. Configure Google sign-in as described below if using Gmail authentication.
-6. For automatic enquiry email, deploy the `send-enquiry` Edge Function and set `RESEND_API_KEY`, `ENQUIRY_RECIPIENT_EMAIL`, `ENQUIRY_SENDER_EMAIL`, and `ALLOWED_ORIGIN` as Supabase Edge Function secrets. Do not place these server-side values in GitHub frontend variables or `.env`.
-
-Without the Edge Function, the contact form still offers direct email and WhatsApp fallbacks.
-
-## Google OAuth (Gmail Sign-In)
-
-The admin login already uses Supabase's Google OAuth provider. Google OAuth credentials must be created in Google Cloud and stored in Supabase Auth, not in this repository.
-
-1. In Google Cloud Console, select or create a project and configure its OAuth consent screen / Google Auth Platform branding and audience. While the app is in testing, add the administrator Gmail account as a test user.
-2. Create an OAuth client ID with application type **Web application**.
-3. Add the app origins as **Authorized JavaScript origins**: `http://127.0.0.1:5173`, `http://127.0.0.1:5174`, `https://ykthedev.vercel.app`, and the custom production origin if it is connected.
-4. In Supabase Dashboard, open **Authentication → Sign In / Providers → Google**. Copy the callback URL shown by Supabase and add that exact URL to Google's **Authorized redirect URIs**. It normally has the form `https://<project-ref>.supabase.co/auth/v1/callback`.
-5. Enable Google in Supabase and enter the Google OAuth client ID and client secret there. Do not commit the client secret or put it in a `VITE_` variable.
-6. In Supabase **Authentication → URL Configuration**, set the production Site URL and allow these redirect URLs: `https://ykthedev.vercel.app/admin`, `http://127.0.0.1:5173/admin`, and `http://127.0.0.1:5174/admin`. Add the custom production `/admin` URL if applicable.
-7. Sign in at `https://ykthedev.vercel.app/admin/login` or locally at `/admin/login` with the Gmail account whose address matches `VITE_ADMIN_EMAIL`. The first-login user must be provisioned in Supabase Auth before applying migration 003.
+Never place passwords, OAuth client secrets, Supabase service-role keys, or email-provider keys in `VITE_` variables or commit `.env`.
 
 ## Scripts
 
-| Command | Description |
+| Command | Purpose |
 |---|---|
-| `npm run dev` | Start the local Vite development server |
-| `npm run build` | Type-check and create the production build in `dist/` |
-| `npm run preview` | Preview the production build locally |
+| `npm run dev` | Start Vite locally |
 | `npm run lint` | Run Oxlint |
+| `npm run build` | Type-check and create `dist/` |
+| `npm run preview` | Preview the production build |
 
-## Deployment and CI/CD
+## Reference Guides
 
-Vercel is the production host. It builds with `npm run build` and serves `dist/`; connect the GitHub repository in the Vercel project so pushes to `main` deploy to production and pull requests get preview deployments. Configure Supabase frontend variables in Vercel as well as locally; GitHub Environment variables are not automatically passed to Vercel.
+- [Admin and Google sign-in](docs/ADMIN_AUTH.md)
+- [Deployment and releases](docs/DEPLOYMENT.md)
 
-GitHub Actions runs lint and build checks for pull requests targeting `main` and pushes to `main` using `.github/workflows/ci.yml`. After the first successful run, require the **Lint and build** status check in the `main` branch protection rules.
+## Cloud Setup
 
-## Version Control
+Supabase migrations live in `supabase/migrations/` and must be applied in numeric order. Migration `003_admin_user_uid.sql` requires the owner account to already exist in Supabase Auth.
 
-- Keep `main` as the production branch; do routine work on short-lived branches such as `feat/contact-form` or `fix/mobile-navigation`.
-- Open a pull request into `main`, wait for CI, and review the Vercel preview before merging UI or routing changes.
-- Use focused commits with clear messages, for example `feat: add project filters` or `fix: correct admin redirect`.
-- Never commit `.env`, passwords, OAuth client secrets, access tokens, Supabase service-role keys, or email-provider keys. Rotate any real secret that was committed previously.
+The `send-enquiry` Edge Function is deployed from `supabase/functions/send-enquiry/`. Configure `RESEND_API_KEY`, `ENQUIRY_RECIPIENT_EMAIL`, `ENQUIRY_SENDER_EMAIL`, and `ALLOWED_ORIGIN` only in Supabase Edge Function secrets.
 
-## Credential Handling
+Vercel owns production and preview deployments. GitHub Actions performs lint and build checks. Configure public `VITE_` values in Vercel for each environment; GitHub Environment variables are not passed to Vercel automatically.
 
-- `.env` and `.env.*` are ignored by Git; `.env.example` contains blank values only.
-- Supabase publishable/anon keys are designed for browser use and must be protected by correct Row Level Security policies.
-- Keep Google OAuth client secrets, service-role keys, and email-provider keys in their provider's secret settings.
-- Removing a leaked secret from a later commit does not invalidate it; rotate it with its provider.
+## Security and Version Control
+
+- `.env`, `.env.*`, `node_modules/`, and `dist/` are excluded from Git.
+- `main` is the production branch and requires the **Lint and build** status check.
+- Work on short-lived feature branches and open pull requests into `main`.
+- If a real secret was committed or shared, rotate it with the provider rather than relying only on deletion.

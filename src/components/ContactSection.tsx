@@ -244,7 +244,7 @@ export const ContactSection: React.FC = () => {
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative py-24 sm:py-32 border-t border-[#E5DFD3] bg-[#F7F4EE] overflow-hidden"
+      className="relative py-24 sm:py-32 lg:py-20 border-t border-[#E5DFD3] bg-[#F7F4EE] overflow-hidden"
     >
       {/* Subtle botanical shadow SVG in upper right matching reference video Frame 540 */}
       <svg

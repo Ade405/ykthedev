@@ -1226,7 +1226,7 @@ export const AdminDashboardPage: React.FC = () => {
                   Certificates
                 </h1>
                 <p className="mt-2 max-w-2xl text-sm text-[#68645C]">
-                  Add professional certificates, upload their PDF files, and update the details shown on the Education section.
+                  Add professional certificates, upload their PDF files, and update the details shown in the Education section.
                 </p>
               </div>
               <button

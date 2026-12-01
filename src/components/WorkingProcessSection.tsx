@@ -16,7 +16,7 @@ export const WorkingProcessSection: React.FC = () => {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="py-24 sm:py-32 border-t border-[#E5DFD3] bg-[#FAF8F3]"
+      className="py-24 sm:py-32 lg:py-20 border-t border-[#E5DFD3] bg-[#FAF8F3]"
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
         <Reveal>

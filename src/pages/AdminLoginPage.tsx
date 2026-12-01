@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { AlertCircle, ArrowLeft, Loader2, Lock, ShieldCheck } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Loader2, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { AUTHORIZED_ADMIN_EMAIL } from '../lib/supabase';
 
@@ -63,10 +63,6 @@ export const AdminLoginPage: React.FC = () => {
           <div className="flex items-center justify-between">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#1E3BB8]/10 text-[#1E3BB8]">
               <Lock className="w-5 h-5" />
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F2EEE5] px-3 py-1 font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[#55524C]">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#1E3BB8]" />
-              Supabase Auth + RLS
             </span>
           </div>
 
@@ -155,7 +151,6 @@ export const AdminLoginPage: React.FC = () => {
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder={AUTHORIZED_ADMIN_EMAIL}
                 className="w-full rounded-xl border border-[#DDD6C7] bg-[#FAF8F3] px-3.5 py-2.5 text-sm text-[#171719] focus:border-[#1E3BB8] focus:bg-white"
               />
             </div>
@@ -174,7 +169,6 @@ export const AdminLoginPage: React.FC = () => {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••••••"
                 className="w-full rounded-xl border border-[#DDD6C7] bg-[#FAF8F3] px-3.5 py-2.5 text-sm text-[#171719] focus:border-[#1E3BB8] focus:bg-white"
               />
             </div>
@@ -197,9 +191,6 @@ export const AdminLoginPage: React.FC = () => {
         </div>
       </main>
 
-      <p className="text-center font-mono-tech text-[10.5px] uppercase tracking-[0.16em] text-[#868279]">
-        Protected by Supabase Auth &amp; PostgreSQL Row Level Security
-      </p>
     </div>
   );
 };

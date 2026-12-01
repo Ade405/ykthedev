@@ -36,13 +36,13 @@ export const DEFAULT_PROFILE: ProfileContent = {
 export const DEFAULT_ABOUT: AboutContent = {
   heading: 'Understanding problems first, then engineering dependable software.',
   paragraphs: [
-    'I am a Full-Stack Developer and Computer Science graduate passionate about building practical, scalable and user-focused digital solutions.',
-    'I enjoy transforming ideas into functional software products, from intuitive user interfaces to complete backend systems. My experience spans web application development, business websites, e-commerce platforms, dashboards, database management, API integration and AI-powered applications.',
-    'My approach to software development goes beyond writing code. I focus on understanding problems, gathering requirements, designing practical solutions and building systems that deliver real value to users and businesses.',
-    'I am interested in collaborating with innovative teams, helping businesses bring their ideas to life and contributing to meaningful software projects locally and internationally. My goal is to build technology that solves real problems and creates lasting value.',
+    'I am a Full-Stack Developer and Computer Science graduate with a passion for building practical, scalable, user-focused digital solutions.',
+    'I transform ideas into functional software products, from intuitive interfaces to complete backend systems. My experience covers web application development, business websites, e-commerce platforms, dashboards, database management, API integration, and AI-powered applications.',
+    'My approach goes beyond writing code. I focus on understanding problems, gathering requirements, designing practical solutions, and building systems that deliver real value to users and businesses.',
+    'I am interested in collaborating with innovative teams, helping businesses bring their ideas to life, and contributing to meaningful software projects locally and internationally. My goal is to build technology that solves real problems and creates lasting value.',
   ],
   clientTrackRecord:
-    'Built and delivered software solutions for five clients, including four final-year academic software projects and business-focused applications, with hands-on experience across frontend development, backend integration, database management and deployment.',
+    'Built and delivered software solutions for five clients, including four final-year academic projects and several business-focused applications, with hands-on experience in frontend development, backend integration, database management, and deployment.',
   positioningHighlights: [
     'Full-stack project execution from requirements gathering through deployment',
     'Practical problem-solver focused on business value, usability, and clean data structures',
@@ -61,10 +61,10 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     project_type: 'Student-focused foodstuff ordering and delivery platform',
     institution_or_client: 'FUOYE Student Community',
     short_description:
-      'Dukas is an online foodstuff ordering platform designed to make it easier for students, particularly FUOYE students, to purchase essential foodstuff and pantry products with convenient campus delivery or collection options.',
+      'Dukas is an online foodstuff ordering platform that helps students, particularly FUOYE students, purchase essential pantry products with convenient campus delivery or collection options.',
     editorial_tagline: 'Student foodstuff ordering & campus delivery, engineered end to end.',
     problem_solved:
-      'Students purchasing essential dry foodstuff and pantry supplies often deal with fragmented market trips, uncertain delivery logistics, and manual payment confirmation. Dukas streamlines product browsing, persistent cart management, validated delivery fees, bank-transfer ordering, and WhatsApp receipt confirmation alongside a secured administrative dashboard.',
+      'Students often face fragmented market trips, uncertain delivery logistics, and manual payment confirmation when buying dry foodstuff and pantry supplies. Dukas simplifies product browsing, cart management, delivery-fee validation, bank-transfer ordering, and WhatsApp receipt confirmation within a secure administrative dashboard.',
     role_title: 'Sole Developer (End-to-End Architecture & Deployment)',
     contributions: [
       'Requirements gathering',
@@ -136,7 +136,7 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     project_type: 'Digital agency website',
     institution_or_client: 'Purpose Space Digital Agency',
     short_description:
-      'A professional digital agency website designed to showcase services, establish a credible online presence, present portfolio work and pricing structure, and convert prospective clients.',
+      'A professional digital agency website that presents services, establishes a credible online presence, showcases portfolio work and pricing, and converts prospective visitors into clients.',
     editorial_tagline: 'Service positioning, enquiry flow, and brand presence built for client conversion.',
     problem_solved:
       'Service-based digital businesses require a fast, credible web presence that communicates capabilities clearly, answers scope expectations, and routes client enquiries smoothly. Purpose Space combines an interactive public showcase, SEO structure, pricing overview, enquiry form, WhatsApp integration, and an internal admin dashboard.',
@@ -192,10 +192,10 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     project_type: 'Full-stack student information management system',
     institution_or_client: "Redeemer's College of Technology and Management (RECTEM)",
     short_description:
-      'A centralized web-based platform designed to manage student information, 24-unit capped course registration, academic records, batch Excel result uploads, and automatic GPA/CGPA computation.',
+      'A centralized web platform for managing student records, 24-unit course registration limits, academic results, batch Excel uploads, and automatic GPA/CGPA calculations.',
     editorial_tagline: 'Centralized academic records, 24-unit course constraints & automated GPA/CGPA.',
     problem_solved:
-      'Managing student bio-data, course unit limits, department filtering, and semester examination grading across fragmented spreadsheets creates administrative bottlenecks and manual grading mistakes. This system centralizes student registration, course enrollment rules, batch result processing, and printable academic transcripts under role-based access control.',
+      'Managing student data, course-unit limits, department filters, and semester grading across fragmented spreadsheets creates administrative bottlenecks and grading mistakes. This system centralizes student registration, course enrollment rules, batch result processing, and printable transcripts under role-based access control.',
     role_title: 'Final-Year Software Engineering Developer',
     contributions: [
       'Relational MySQL database schema design across departments, programmes, courses, students, and results',

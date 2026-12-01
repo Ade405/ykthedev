@@ -14,15 +14,32 @@ import { ExperienceEducationSection } from '../components/ExperienceEducationSec
 import { WorkingProcessSection } from '../components/WorkingProcessSection';
 import { ContactSection } from '../components/ContactSection';
 import { BackToTopButton, Footer } from '../components/Footer';
+import { applySeo } from '../lib/seo';
 
 export const HomePage: React.FC = () => {
   const { profile } = usePortfolio();
   const location = useLocation();
 
   useEffect(() => {
-    document.title = `${profile.fullName} — ${profile.title}`;
+    const cleanup = applySeo({
+      title: `${profile.fullName} — ${profile.title}`,
+      description: 'Full-Stack Developer and digital solutions provider creating modern web applications, business platforms, e-commerce systems, dashboards, and practical software.',
+      path: '/',
+      image: '/assets/adebowale-portrait.webp',
+      structuredData: {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: profile.fullName,
+        jobTitle: profile.title,
+        url: 'https://ykthedev.tech/',
+        email: `mailto:${profile.email}`,
+        telephone: profile.phone,
+        sameAs: [profile.github],
+      },
+    });
     void trackPageView('/', 'home');
-  }, [profile.fullName, profile.title]);
+    return cleanup;
+  }, [profile.fullName, profile.title, profile.email, profile.phone, profile.github]);
 
   useEffect(() => {
     if (location.hash) {

@@ -26,6 +26,7 @@ import { usePortfolio } from '../context/PortfolioContext';
 import { ASSET_CHECKLIST } from '../data/defaultPortfolioData';
 import { getLocalAnalyticsEvents } from '../lib/analytics';
 import { AUTHORIZED_ADMIN_EMAIL, supabase } from '../lib/supabase';
+import { applySeo } from '../lib/seo';
 import type {
   AnalyticsEventRecord,
   CardTheme,
@@ -143,7 +144,12 @@ export const AdminDashboardPage: React.FC = () => {
   }, [about]);
 
   useEffect(() => {
-    document.title = 'Admin Dashboard | Adebowale Adeyinka';
+    return applySeo({
+      title: 'Admin Dashboard | Adebowale Adeyinka',
+      description: 'Private portfolio content management dashboard.',
+      path: '/admin',
+      robots: 'noindex, nofollow',
+    });
   }, []);
 
   const showMessage = (msg: string) => {

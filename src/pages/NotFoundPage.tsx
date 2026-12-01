@@ -3,10 +3,16 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, Compass } from 'lucide-react';
 import { Navbar } from '../components/Navbar';
 import { Footer } from '../components/Footer';
+import { applySeo } from '../lib/seo';
 
 export const NotFoundPage: React.FC = () => {
   useEffect(() => {
-    document.title = '404 — Page Not Found | Adebowale Adeyinka';
+    return applySeo({
+      title: '404 — Page Not Found | Adebowale Adeyinka',
+      description: 'The requested portfolio page could not be found.',
+      path: window.location.pathname,
+      robots: 'noindex, nofollow',
+    });
   }, []);
 
   return (

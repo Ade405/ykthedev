@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Loader2, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { AUTHORIZED_ADMIN_EMAIL } from '../lib/supabase';
+import { applySeo } from '../lib/seo';
 
 export const AdminLoginPage: React.FC = () => {
   const { user, isAuthorizedAdmin, authLoading, signInWithPassword, signInWithGoogle, signOut } =
@@ -15,10 +16,16 @@ export const AdminLoginPage: React.FC = () => {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
-    document.title = 'Administrator Sign-In | Adebowale Adeyinka';
+    const cleanup = applySeo({
+      title: 'Administrator Sign-In | Adebowale Adeyinka',
+      description: 'Secure administrator sign-in for the Adebowale Adeyinka portfolio dashboard.',
+      path: '/admin/login',
+      robots: 'noindex, nofollow',
+    });
     if (!authLoading && isAuthorizedAdmin) {
       navigate('/admin', { replace: true });
     }
+    return cleanup;
   }, [authLoading, isAuthorizedAdmin, navigate]);
 
   const handlePasswordSignIn = async (e: React.FormEvent) => {

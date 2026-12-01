@@ -15,6 +15,7 @@ import { trackPageView } from '../lib/analytics';
 import { Navbar } from '../components/Navbar';
 import { BackToTopButton, Footer } from '../components/Footer';
 import { Reveal } from '../components/Reveal';
+import { applySeo } from '../lib/seo';
 
 export const ProjectCaseStudyPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -26,8 +27,29 @@ export const ProjectCaseStudyPage: React.FC = () => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     if (project) {
-      document.title = `${project.title} — Case Study | ${profile.fullName}`;
+      const cleanup = applySeo({
+        title: `${project.title} — Case Study | ${profile.fullName}`,
+        description: project.short_description,
+        path: `/projects/${project.slug}`,
+        type: 'article',
+        image: project.cover_image_url || '/assets/adebowale-portrait.webp',
+        structuredData: {
+          '@context': 'https://schema.org',
+          '@type': 'CreativeWork',
+          name: project.title,
+          headline: project.editorial_tagline,
+          description: project.short_description,
+          author: { '@type': 'Person', name: profile.fullName },
+          url: `https://ykthedev.tech/projects/${project.slug}`,
+          image: project.cover_image_url
+            ? project.cover_image_url.startsWith('http')
+              ? project.cover_image_url
+              : `https://ykthedev.tech${project.cover_image_url}`
+            : 'https://ykthedev.tech/assets/adebowale-portrait.webp',
+        },
+      });
       void trackPageView(`/projects/${project.slug}`, 'case-study');
+      return cleanup;
     }
   }, [profile.fullName, project]);
 

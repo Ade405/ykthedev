@@ -13,7 +13,7 @@ This portfolio's admin area is available at `/admin`; sign-in is at `/admin/logi
 
 1. In Supabase Dashboard, open **Authentication → Users** and invite or create the owner account matching `VITE_ADMIN_EMAIL`.
 2. Confirm the account exists before applying migration 003. That migration intentionally stops if an allowlisted email has no matching Auth user.
-3. Apply migrations in order: `001_initial_schema.sql`, `002_seed_data.sql`, then `003_admin_user_uid.sql`.
+3. Apply migrations in order: `001_initial_schema.sql`, `002_seed_data.sql`, `003_admin_user_uid.sql`, then `004_education_certificates.sql`.
 4. Set the same `VITE_ADMIN_EMAIL`, Supabase project URL, and publishable/anon key in local `.env` and Vercel's environment settings. Never use a service-role key in the browser.
 
 ## Configure Google OAuth in Google Cloud

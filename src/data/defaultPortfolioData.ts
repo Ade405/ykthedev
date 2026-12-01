@@ -521,7 +521,20 @@ export const DEFAULT_EDUCATION: EducationItem[] = [
     grade: 'Upper Credit',
     cgpa: '3.10 / 4.00',
     notes: 'Completed foundational coursework in software engineering, relational databases, web technologies, and capstone system implementation.',
+    certificate_url: null,
     sort_order: 1,
+  },
+  {
+    id: 'edu-strategic-planning-ai',
+    institution: 'Professional Certification',
+    short_name: 'CERTIFICATION',
+    qualification: 'Strategic Planning in the AI Age',
+    completion_year: '2026',
+    grade: null,
+    cgpa: null,
+    notes: 'Professional certificate covering strategic planning principles in the context of artificial intelligence.',
+    certificate_url: '/cv/Strategic-Planning-in-the-AI-Age.pdf',
+    sort_order: 2,
   },
 ];
 

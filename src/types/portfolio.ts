@@ -120,6 +120,7 @@ export interface EducationItem {
   grade: string | null;
   cgpa: string | null;
   notes: string | null;
+  certificate_url: string | null;
   sort_order: number;
 }
 

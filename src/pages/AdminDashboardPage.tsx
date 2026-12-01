@@ -1141,6 +1141,15 @@ export const AdminDashboardPage: React.FC = () => {
                       className="w-full rounded-xl border border-[#DDD6C7] bg-[#FAF8F3] px-3 py-2 text-sm"
                     />
                   </div>
+                  <div>
+                    <label className="block font-mono-tech text-[10px] uppercase mb-1">Certificate PDF URL</label>
+                    <input
+                      type="text"
+                      value={edu.certificate_url || ''}
+                      onChange={(e) => void upsertEducation({ ...edu, certificate_url: e.target.value || null })}
+                      className="w-full rounded-xl border border-[#DDD6C7] bg-[#FAF8F3] px-3 py-2 text-sm"
+                    />
+                  </div>
                 </div>
                 <button
                   type="button"

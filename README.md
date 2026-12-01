@@ -41,7 +41,7 @@ Never place passwords, OAuth client secrets, Supabase service-role keys, or emai
 
 ## Cloud Setup
 
-Supabase migrations live in `supabase/migrations/` and must be applied in numeric order. Migration `003_admin_user_uid.sql` requires the owner account to already exist in Supabase Auth.
+Supabase migrations live in `supabase/migrations/` and must be applied in numeric order. Migration `003_admin_user_uid.sql` requires the owner account to already exist in Supabase Auth. Migration `004_education_certificates.sql` adds the optional certificate URL field and seeds the Strategic Planning in the AI Age certificate.
 
 The `send-enquiry` Edge Function is deployed from `supabase/functions/send-enquiry/`. Configure `RESEND_API_KEY`, `ENQUIRY_RECIPIENT_EMAIL`, `ENQUIRY_SENDER_EMAIL`, and `ALLOWED_ORIGIN` only in Supabase Edge Function secrets.
 

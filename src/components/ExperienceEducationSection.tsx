@@ -1,5 +1,5 @@
 import React from 'react';
-import { GraduationCap, Network, Terminal } from 'lucide-react';
+import { ExternalLink, GraduationCap, Network, Terminal } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { Reveal } from './Reveal';
 
@@ -136,6 +136,17 @@ export const ExperienceEducationSection: React.FC = () => {
                       <p className="mt-4 text-xs sm:text-[13.5px] leading-relaxed text-[#5E5A52]">
                         {edu.notes}
                       </p>
+                    )}
+                    {edu.certificate_url && (
+                      <a
+                        href={edu.certificate_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#1E3BB8]/30 px-4 py-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#1E3BB8] transition-colors hover:bg-[#1E3BB8] hover:text-white"
+                      >
+                        <span>View certificate</span>
+                        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                      </a>
                     )}
                   </div>
                 </Reveal>

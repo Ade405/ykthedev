@@ -2,10 +2,20 @@
 ALTER TABLE public.admin_users
   ADD COLUMN IF NOT EXISTS auth_user_id UUID REFERENCES auth.users (id) ON DELETE CASCADE;
 
+INSERT INTO public.admin_users (email, role_label)
+SELECT 'adebowale@portfolio.com', 'owner'
+FROM auth.users
+WHERE lower(auth.users.email) = 'adebowale@portfolio.com'
+ON CONFLICT (email) DO UPDATE
+SET role_label = 'owner';
+
+DELETE FROM public.admin_users
+WHERE email <> 'adebowale@portfolio.com';
+
 UPDATE public.admin_users AS admin
 SET auth_user_id = auth_user.id
 FROM auth.users AS auth_user
-WHERE admin.auth_user_id IS NULL
+WHERE admin.email = 'adebowale@portfolio.com'
   AND lower(auth_user.email) = admin.email;
 
 DO $$

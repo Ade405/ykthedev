@@ -21,7 +21,7 @@ ALTER TABLE public.admin_users ENABLE ROW LEVEL SECURITY;
 
 -- Pre-authorize Adebowale Adeyinka's email
 INSERT INTO public.admin_users (email, role_label)
-VALUES ('adeyinkaadebowale19@gmail.com', 'owner')
+VALUES ('adebowale@portfolio.com', 'owner')
 ON CONFLICT (email) DO NOTHING;
 
 -- Helper function: checks if the current Supabase Auth JWT belongs to an authorized admin
